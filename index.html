@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MELANIA MOVIE ($MM) - The Ultimate Political Memecoin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --deep-plum: #2a1a4a;
+            --cream: #f5f1e8;
+            --rose: #e85d75;
+            --silver: #c0c0c0;
+            --accent: #ff1493;
+            --dark-bg: #1a1a2e;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--deep-plum) 0%, #1f0f3d 50%, #0a0a1a 100%);
+            color: var(--cream);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(232, 93, 117, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 2px solid var(--gold);
+            margin-bottom: 60px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 80vh;
+            margin-bottom: 100px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 96px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            animation: textReveal 1s ease-out;
+        }
+
+        .hero-content h1 .gold {
+            background: linear-gradient(135deg, var(--gold), #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content h1 .accent {
+            color: var(--accent);
+        }
+
+        .tagline {
+            font-size: 28px;
+            color: var(--rose);
+            margin-bottom: 40px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .description {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--cream);
+            margin-bottom: 50px;
+            max-width: 500px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.4);
+            position: relative;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(255, 20, 147, 0.6);
+        }
+
+        .coming-soon {
+            display: block;
+            font-size: 11px;
+            opacity: 0.7;
+            font-style: italic;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: var(--gold);
+            padding: 18px 50px;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .secondary-btn:hover {
+            background: var(--gold);
+            color: var(--deep-plum);
+            transform: translateY(-5px);
+        }
+
+        /* Hero Image */
+        .hero-image {
+            position: relative;
+            animation: floatIn 1.2s ease-out;
+        }
+
+        .image-box {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(232, 93, 117, 0.1));
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(212, 175, 55, 0.2);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-badge {
+            background: var(--accent);
+            color: white;
+            padding: 20px 35px;
+            border-radius: 12px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 18px;
+            animation: pulse 2s ease-in-out infinite;
+            text-align: center;
+            line-height: 1.4;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 100px;
+            padding: 60px;
+            background: var(--glass);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+        }
+
+        .stat {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .stat:nth-child(1) { animation-delay: 0.8s; }
+        .stat:nth-child(2) { animation-delay: 0.9s; }
+        .stat:nth-child(3) { animation-delay: 1s; }
+        .stat:nth-child(4) { animation-delay: 1.1s; }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--silver);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Features Section */
+        .features {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 80px;
+            background: linear-gradient(135deg, var(--gold), var(--rose), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--gold);
+            border-radius: 16px;
+            padding: 50px;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.2s; }
+        .feature-card:nth-child(2) { animation-delay: 0.4s; }
+        .feature-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--rose);
+            box-shadow: 0 30px 60px rgba(232, 93, 117, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .feature-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--cream);
+        }
+
+        /* Movie Details */
+        .movie-details {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(232, 93, 117, 0.1));
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 120px 80px;
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        .movie-details h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 60px;
+            color: var(--gold);
+        }
+
+        .movie-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 80px;
+            margin: 80px 0;
+            font-size: 18px;
+        }
+
+        .info-item {
+            border-left: 3px solid var(--rose);
+            padding-left: 30px;
+            text-align: left;
+        }
+
+        .info-label {
+            color: var(--silver);
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .info-value {
+            color: var(--cream);
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .movie-description {
+            font-size: 20px;
+            line-height: 1.9;
+            color: var(--cream);
+            max-width: 1000px;
+            margin: 80px auto 0;
+            letter-spacing: 0.3px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            margin-bottom: 100px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.4s; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(42, 26, 74, 0.95), rgba(15, 15, 45, 0.95));
+        }
+
+        .gallery-caption p {
+            color: var(--cream);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .gallery-caption p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gallery-source {
+            color: var(--rose);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--rose);
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(232, 93, 117, 0.2);
+        }
+        .tokenomics {
+            margin-bottom: 100px;
+        }
+
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .tokenomics-card {
+            background: var(--glass);
+            border: 1px solid var(--gold);
+            border-radius: 16px;
+            padding: 50px;
+            backdrop-filter: blur(20px);
+        }
+
+        .tokenomics-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .token-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--silver);
+        }
+
+        .token-item:last-child {
+            border-bottom: none;
+        }
+
+        .token-label {
+            color: var(--cream);
+            font-size: 16px;
+        }
+
+        .token-value {
+            font-family: 'Space Mono', monospace;
+            color: var(--rose);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 2px solid var(--gold);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 30px;
+        }
+
+        .footer-content p {
+            color: var(--silver);
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--rose);
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: var(--silver);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 30px auto 0;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textReveal {
+            from {
+                opacity: 0;
+                clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+            }
+            to {
+                opacity: 1;
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px) rotateZ(2deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateZ(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-content h1 {
+                font-size: 64px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .movie-info {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .movie-details {
+                padding: 80px 50px;
+            }
+
+            .movie-details h2 {
+                font-size: 52px;
+                margin-bottom: 40px;
+            }
+
+            .movie-description {
+                font-size: 18px;
+                margin: 60px auto 0;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tokenomics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+
+            .section-title {
+                font-size: 42px;
+            }
+
+            .movie-details {
+                padding: 50px 25px;
+            }
+
+            .movie-details h2 {
+                font-size: 42px;
+                margin-bottom: 30px;
+            }
+
+            .movie-info {
+                gap: 30px;
+            }
+
+            .info-label {
+                font-size: 13px;
+            }
+
+            .info-value {
+                font-size: 22px;
+            }
+
+            .movie-description {
+                font-size: 16px;
+                line-height: 1.7;
+                margin: 40px auto 0;
+            }
+
+            .image-box {
+                padding: 20px;
+            }
+
+            .image-box::before {
+                font-size: 80px;
+            }
+
+            .image-badge {
+                font-size: 14px;
+                padding: 15px 25px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .gallery-item img {
+                height: 300px;
+            }
+
+            .gallery-caption {
+                padding: 20px;
+            }
+
+            .gallery-caption p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">$MM</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#tokenomics">Tokenomics</a></li>
+                <li><a href="#movie">Movie</a></li>
+            </ul>
+            <button class="buy-btn" onclick="window.open('https://x.com/i/status/2014772963719991311', '_blank')">BUY $MM <span style="font-size: 10px; display: block; opacity: 0.8;">coming soon</span></button>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>
+                    <span class="gold">MELANIA</span>
+                    <span class="accent">MOVIE</span>
+                </h1>
+                <p class="tagline">The Memecoin Behind the Box Office Blockbuster</p>
+                <p class="description">
+                    Own a piece of political pop culture history. $MM combines meme culture with the most talked-about documentary of the decade—Melania Trump's intimate behind-the-scenes story of becoming First Lady.
+                </p>
+                <div class="cta-buttons">
+                    <button class="primary-btn" onclick="window.open('https://x.com/i/status/2014772963719991311', '_blank')">BUY NOW ON PUMP FUN <span class="coming-soon">coming soon</span></button>
+                    <button class="secondary-btn" onclick="window.open('https://x.com/i/status/2014772963719991311', '_blank')">WATCH TRAILER</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-box">
+                    <img src="melania-logo.png" alt="Melania Movie Logo" style="max-width: 90%; max-height: 90%; object-fit: contain;">
+                    <span class="image-badge">🎬 IN THEATERS JAN 30</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats">
+            <div class="stat">
+                <div class="stat-number">$40M</div>
+                <div class="stat-label">Amazon MGM Deal</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">104 MIN</div>
+                <div class="stat-label">Documentary Length</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">20 DAYS</div>
+                <div class="stat-label">Story Arc (Before Inauguration)</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">GLOBAL</div>
+                <div class="stat-label">Theatrical Release</div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <h2 class="section-title">Why $MM?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🍿</div>
+                    <h3 class="feature-title">Real Asset</h3>
+                    <p class="feature-text">
+                        Backed by an actual $40M theatrical documentary release hitting cinemas January 30, 2026. This isn't speculation—it's tied to a real, massive media event.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3 class="feature-title">Cultural Moment</h3>
+                    <p class="feature-text">
+                        Own a piece of one of the most culturally significant documentaries ever made. From NYSE bell ringing to White House premieres—this is history.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Viral Potential</h3>
+                    <p class="feature-text">
+                        Combines political intrigue, celebrity culture, and meme magic. Built for social media virality and sustained media coverage through January 30 and beyond.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Details -->
+        <section class="movie-details" id="movie">
+            <h2>MELANIA: The Documentary</h2>
+            <div class="movie-info">
+                <div class="info-item">
+                    <div class="info-label">Directed By</div>
+                    <div class="info-value">Brett Ratner</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Streaming On</div>
+                    <div class="info-value">Prime Video</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Release Date</div>
+                    <div class="info-value">January 30, 2026</div>
+                </div>
+            </div>
+            <p class="movie-description">
+                Step inside Melania Trump's world during the 20 days leading up to the 2025 Presidential Inauguration. With unprecedented access to critical meetings, private conversations, and never-before-seen White House moments, MELANIA showcases the First Lady orchestrating one of the most significant transitions in modern history. Featured appearances by President Donald Trump and Barron Trump.
+            </p>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery" id="gallery">
+            <h2 class="section-title">Featured Moments</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="trump-announcement.jpg" alt="Trump announcement" style="object-fit: cover;">
+                    <div class="gallery-caption">
+                        <p>"MELANIA, the Movie, is a MUST WATCH. Get your tickets today — Selling out, FAST!"</p>
+                        <p class="gallery-source">— Donald J. Trump (@realDonaldTrump)</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="countdown-post.jpg" alt="Countdown post" style="object-fit: cover;">
+                    <div class="gallery-caption">
+                        <p>"Behind-the-scenes, look at one of the most important events of our time."</p>
+                        <p class="gallery-source">57.7M Views • 394K Likes • 7 Days to History</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tokenomics Removed -->
+
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p>MELANIA MOVIE ($MM) - The Ultimate Cultural Moment Memecoin</p>
+                <div class="footer-links">
+                    <a href="https://x.com/dexjerk" target="_blank">Twitter/X</a>
+                    <a href="https://t.me/Melania_movie" target="_blank">Telegram</a>
+                    <a href="#docs">Whitepaper</a>
+                    <a href="#exchange">Buy $MM</a>
+                </div>
+            </div>
+            <div class="disclaimer">
+                ⚠️ DISCLAIMER: This is a memecoin for entertainment and speculative purposes. Not financial advice. Cryptocurrencies are highly volatile and risky. Only invest what you can afford to lose. MELANIA MOVIE ($MM) is not affiliated with Melania Trump, her brands, or the documentary. Do your own research. Past performance is not indicative of future results.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
